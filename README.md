@@ -22,7 +22,7 @@ Hens lay eggs that roll down four chutes. Move the fox's upside-down top hat to 
 | Start | GAME A / GAME B | `1` / `2`, Enter |
 | Pause | switch away from the app | Space |
 
-On iPhone, tap **Share → Add to Home Screen** to play full-screen without Safari's toolbars. The phone's silent switch mutes the sound, and there's also a mute button in the top corner.
+On iPhone, tap **Share → Add to Home Screen** to play full-screen without Safari's toolbars. Sound plays even when the phone is on silent, and there's a mute button in the top corner.
 
 ## Deploy to GitHub Pages
 
