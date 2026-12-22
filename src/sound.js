@@ -1,24 +1,29 @@
 // Tiny Web Audio beeper. iOS only allows audio after a user gesture,
 // so unlock() is called from the first button press.
 
+import { onAudioGesture, playThroughSilentSwitch, setSoundWanted } from './silentSwitch.js';
+
 let ctx = null;
 let muted = false;
 
 export function unlock() {
+  playThroughSilentSwitch();
   try {
     if (!ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       ctx = new AC();
     }
-    if (ctx.state === 'suspended') ctx.resume();
+    if (ctx.state !== 'running') ctx.resume().catch(() => {});
   } catch {
     /* audio unavailable — play silently */
   }
 }
+onAudioGesture(() => unlock());
 
 export function setMuted(m) {
   muted = m;
+  setSoundWanted(!m);
 }
 
 function beep(freq, dur = 0.05, when = 0, vol = 0.08) {
